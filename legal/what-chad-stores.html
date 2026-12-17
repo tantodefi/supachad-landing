@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>What Chad stores · supachad</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/chad-mark.svg">
+  <link rel="stylesheet" href="/legal/legal.css">
+</head>
+<body>
+<main>
+  <p class="dim"><a href="/">supachad</a> · <a href="/legal/terms.html">Terms</a> · <a href="/legal/privacy.html">Privacy</a></p>
+  <h1>What Chad stores</h1>
+  <p class="dim">Draft for review. Last updated: not yet published.</p>
+  <div class="draft">DRAFT, not published. Written from what the code stores today, not legal advice. Before publishing, the operator decides the open points listed in the privacy draft.</div>
+
+  <p>Every place your data goes when you use a hosted Chad account, what is kept, and for how long.</p>
+
+  <h2>When you sign up</h2>
+  <table>
+    <tr><th>What</th><th>Where</th><th>Why</th></tr>
+    <tr><td>Your email address, the plan you picked, the time you signed up, whether you were approved</td><td>Cloudflare (Workers KV)</td><td>To review and approve accounts and to email you</td></tr>
+    <tr><td>A bot check on the sign-up form</td><td>Cloudflare Turnstile</td><td>To keep automated sign-ups out</td></tr>
+    <tr><td>Your email address on the login allowlist</td><td>Cloudflare Access</td><td>So you can sign in; Cloudflare emails you a one-time code</td></tr>
+    <tr><td>Emails we send you (confirmation, access link, welcome)</td><td>Cloudflare Email Service</td><td>To deliver them</td></tr>
+  </table>
+
+  <h2>When you pay</h2>
+  <table>
+    <tr><th>What</th><th>Where</th><th>Why</th></tr>
+    <tr><td>Card details</td><td>Square only. We never see or store your card number.</td><td>To take the payment</td></tr>
+    <tr><td>Your email, the plan, Square's payment and order IDs, the amount, your credit balance, your premium end date</td><td>Cloudflare (D1 and Workers KV)</td><td>To give you what you paid for and to handle refunds</td></tr>
+  </table>
+
+  <h2>When you chat</h2>
+  <table>
+    <tr><th>What</th><th>Where</th><th>Why</th></tr>
+    <tr><td>Your account (email, display name), your chats, your files and your personal memory</td><td>OpenWebUI, on the operator's own computer</td><td>So your chats and memory are there next time</td></tr>
+    <tr><td>Each message you send, while it is answered</td><td>NVIDIA's model service (the Chad Lite model and the other open models in the picker)</td><td>To generate the reply. NVIDIA's own terms cover what it keeps.</td></tr>
+    <tr><td>Your web search queries</td><td>A search service run by the operator, which forwards them to public search engines</td><td>To answer questions that need the web</td></tr>
+    <tr><td>How many messages you sent today</td><td>OpenWebUI, on the operator's computer</td><td>To apply the daily limit; reset every day</td></tr>
+    <tr><td>A copy of your chats</td><td>Chad's long-term memory on the operator's computer, and its encrypted and private backups</td><td>Today every hosted chat is copied in once a day. <b>To decide before launch:</b> limit this to the operators' own chats.</td></tr>
+  </table>
+
+  <h2>Backups</h2>
+  <p>The operator backs up Chad's memory and settings to a private GitHub repository every six hours, and to encrypted copies on the operator's computer and on GitHub. While hosted chats are copied into Chad's memory (above), those copies are in the backups too.</p>
+
+  <h2>Deleting your data</h2>
+  <p>Ask through the contact address on the privacy page. We delete your OpenWebUI account, chats, files and memory, then run the cleanup that removes the copies of deleted chats from Chad's memory. <b>To decide before launch:</b> today this cleanup runs only by hand or during a recovery; schedule it daily. Your sign-up and payment records are removed, except what the law requires us to keep for payments. Older backups are used only to recover from a failure. The encrypted copies age out on a schedule, but the private GitHub backup keeps its full history, so a deleted item stays in older versions there. <b>To decide before launch:</b> keep hosted chats out of that backup, or clean its history on request.</p>
+</main>
+</body>
+</html>
