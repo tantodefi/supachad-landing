@@ -32,6 +32,8 @@
 //   secret SQUARE_ACCESS_TOKEN     sandbox/prod access token (EAAA…)
 //   secret SQUARE_WEBHOOK_SIGNATURE_KEY  from the dashboard webhook subscription
 //   var    SQUARE_WEBHOOK_URL      exact subscribed URL (defaults to this route's origin)
+//   var    SQUARE_SANDBOX_WEBHOOKS "accept" to act on sandbox webhooks (local e2e only);
+//          unset, a signed sandbox event is answered 200 and changes nothing
 //
 // Access grant on redeem:
 //   1. Adds the email to the Cloudflare Access policy via the CF API —
@@ -727,6 +729,9 @@ export default {
       let evt;
       try { evt = JSON.parse(raw); } catch { return j({ ok: false, error: "bad_json" }, 400); }
       const type = evt.type || "";
+      // Sandbox test purchases must never grant real access: the deployed Worker
+      // answers them 200 (so Square stops retrying) and changes nothing.
+      if (!isProd && env.SQUARE_SANDBOX_WEBHOOKS !== "accept") return j({ ok: true, ignored: `sandbox:${type}` });
       if (type === "payment.created" || type === "payment.updated") {
         const pay = evt.data?.object?.payment || {};
         if (pay.status !== "COMPLETED") return j({ ok: true, ignored: `${type}:${pay.status}` });
