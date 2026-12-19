@@ -110,9 +110,9 @@ scheme matches Square's spec.
 **Credits** are recorded in KV `credits:<email>` (`{balance}`). Deduction/metering is
 the shim's job (billing roadmap, task #33) — this worker only tops up the balance.
 
-**Going live:** flip `SQUARE_ENV=production`, set `SQUARE_LOCATION_ID` to your real
-location, swap `SQUARE_ACCESS_TOKEN` to the production token, and add a production
-webhook subscription (its own signature key).
+**Going live:** follow [GO-LIVE-SQUARE.md](GO-LIVE-SQUARE.md) (production token,
+location, plan, the `/api/square/webhook/prod` subscription and its key, preflight,
+first real payment and refund).
 
 ## Paywall (Stripe) — `POST /api/stripe/webhook`
 1. Create a Stripe **Payment Link** (or Checkout) for the premium plan; set its

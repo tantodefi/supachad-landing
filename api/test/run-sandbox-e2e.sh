@@ -25,7 +25,10 @@ with open(sys.argv[1], "w") as fh:
     fh.write(f"ADMIN_SECRET=test-{secrets.token_hex(16)}\nSQUARE_ACCESS_TOKEN={tok}\n"
              f"SQUARE_WEBHOOK_SIGNATURE_KEY=localtest-{secrets.token_hex(16)}\n"
              f"SQUARE_WEBHOOK_URL=http://127.0.0.1:{sys.argv[2]}/api/square/webhook\n"
-             "SQUARE_SANDBOX_WEBHOOKS=accept\n")
+             "SQUARE_SANDBOX_WEBHOOKS=accept\n"
+             # wrangler.toml is on production; these keep the local run on sandbox.
+             "SQUARE_ENV=sandbox\nSQUARE_LOCATION_ID=L87VN9AXAYKQG\n"
+             "SQUARE_SUBSCRIPTION_PLAN_ID=25EPK6ORPU6AM5HYD7WTQH2C\n")
 os.chmod(sys.argv[1], 0o600)
 PY
 

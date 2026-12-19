@@ -32,6 +32,8 @@
 //   secret SQUARE_ACCESS_TOKEN     sandbox/prod access token (EAAA…)
 //   secret SQUARE_WEBHOOK_SIGNATURE_KEY  from the dashboard webhook subscription
 //   var    SQUARE_WEBHOOK_URL      exact subscribed URL (defaults to this route's origin)
+//   secret SQUARE_WEBHOOK_SIGNATURE_KEY_PROD  production subscription key (/api/square/webhook/prod)
+//   var    SQUARE_WEBHOOK_URL_PROD exact production subscribed URL (defaults to the route)
 //   var    SQUARE_SANDBOX_WEBHOOKS "accept" to act on sandbox webhooks (local e2e only);
 //          unset, a signed sandbox event is answered 200 and changes nothing
 //
@@ -173,6 +175,17 @@ const SQUARE_PLANS = {
   credits_1k:    { name: "Chad Credits — 1,000",    amount: 500,  credits: 1000 },
   credits_5k:    { name: "Chad Credits — 5,000",    amount: 2000, credits: 5000 },
 };
+
+// Checkout is only offered when payments can be both taken AND credited. In
+// production that also means real ids (not the REPLACE_ placeholders) and the
+// production webhook key, or a paid order would never reach the buyer.
+function squareReady(env) {
+  if (!env.SQUARE_ACCESS_TOKEN || !env.SQUARE_LOCATION_ID) return false;
+  if (env.SQUARE_ENV !== "production") return true;
+  const placeholder = (v) => !v || String(v).startsWith("REPLACE_");
+  if (placeholder(env.SQUARE_LOCATION_ID) || placeholder(env.SQUARE_SUBSCRIPTION_PLAN_ID)) return false;
+  return !!env.SQUARE_WEBHOOK_SIGNATURE_KEY_PROD;
+}
 
 function squareBase(env) {
   return env.SQUARE_ENV === "production"
@@ -710,7 +723,7 @@ export default {
         const { success } = await env.SIGNUP_LIMITER.limit({ key: `checkout:${request.headers.get("CF-Connecting-IP") || "unknown"}` });
         if (!success) return j({ ok: false, error: "rate_limited" }, 429);
       }
-      if (!env.SQUARE_ACCESS_TOKEN || !env.SQUARE_LOCATION_ID) return j({ ok: false, error: "square_not_configured" }, 503);
+      if (!squareReady(env)) return j({ ok: false, error: "square_not_configured" }, 503);
       const res = await squareCreatePaymentLink(env, chosen, email.toLowerCase(), url.origin);
       if (res.error) return j({ ok: false, ...res }, 502);
       return j({ ok: true, url: res.url });
